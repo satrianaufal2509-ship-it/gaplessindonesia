@@ -24,6 +24,8 @@
 :root{
   /* Brand Guideline Gapless v1.0 · satu tema (terang 45 / gelap 30 / oranye 20) · layout: slide editorial berurutan, header label + nomor, footer sumber */
   --orange:#E65416;
+  --cta:#C2410C;        /* oranye gelap: latar teks putih kecil (kontras 5,2:1) */
+  --orange-lt:#FF7A3D;  /* oranye terang: teks kecil di atas charcoal (4,9:1) */
   --charcoal:#303236;
   --beige:#D8D6C9;
   --offwhite:#F5F5F5;
@@ -57,6 +59,7 @@ p{max-width:40em}
 .sec-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-bottom:18px;border-bottom:1px solid currentColor;margin-bottom:clamp(32px,5vw,56px);color:var(--grey)}
 .light{background:var(--offwhite)}
 .warm{background:var(--beige)}
+.warm h2 em{color:var(--cta)}
 .dark{background:var(--charcoal);color:var(--offwhite)}
 .dark .sec-head{color:var(--ink-soft)}
 .dark p{color:#E7E6DF}
@@ -67,8 +70,8 @@ p{max-width:40em}
 /* tombol */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 24px;border-radius:999px;font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.01em;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--orange);color:#fff}
-.btn-primary:hover{background:#cf4a12}
+.btn-primary{background:var(--cta);color:#fff}
+.btn-primary:hover{background:#9A3412}
 .btn-dark{background:var(--charcoal);color:#fff}
 .btn-ghost{border-color:currentColor;background:transparent;color:inherit;font-weight:500}
 .btn-sm{min-height:44px;padding:0 18px;font-size:16px}
@@ -78,7 +81,7 @@ p{max-width:40em}
 
 /* elemen */
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:2px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;border:1.5px solid currentColor;white-space:nowrap}
-.pill-solid{background:var(--orange);border-color:var(--orange);color:#fff}
+.pill-solid{background:var(--cta);border-color:var(--cta);color:#fff}
 .pill-dark{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
 .plus{color:var(--orange);font-weight:500}
 .ph{display:inline-block;border:1.5px dashed currentColor;border-radius:6px;padding:0 .25em}
@@ -164,7 +167,8 @@ p{max-width:40em}
 .issue .top .mono{color:var(--grey)}
 .issue p{color:var(--grey);font-size:15px}
 .issue .go{margin-top:auto;font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center}
-.issue .go span{color:var(--orange)}
+.issue .go span{color:var(--cta)}
+.issue.prio .go span{color:var(--orange-lt)}
 .issue.prio{background:var(--charcoal);color:var(--offwhite);border-color:var(--charcoal)}
 .issue.prio p{color:#E7E6DF}
 .issue.prio .top .mono{color:var(--ink-soft)}
@@ -173,9 +177,9 @@ p{max-width:40em}
 /* ====== 05 MOVEMENT ====== */
 .campaign{display:grid;gap:0;grid-template-columns:1fr;border-radius:24px;overflow:hidden;margin-top:clamp(36px,5vw,56px)}
 @media(min-width:960px){.campaign{grid-template-columns:1.05fr .95fr}}
-.campaign .c-main{background:var(--orange);color:#fff;padding:clamp(28px,4vw,48px);display:grid;gap:18px;align-content:start;position:relative;overflow:hidden}
+.campaign .c-main{background:var(--cta);color:#fff;padding:clamp(28px,4vw,48px);display:grid;gap:18px;align-content:start;position:relative;overflow:hidden}
 .campaign .c-main h3{font-size:clamp(36px,4.6vw,56px);letter-spacing:-.03em;line-height:1.02}
-.campaign .c-main h3 em{color:var(--charcoal)}
+.campaign .c-main h3 em{color:#fff}
 .campaign .c-main .meta{display:flex;flex-wrap:wrap;gap:8px}
 .campaign .c-main .pill{border-color:#fff;color:#fff}
 .campaign .c-main .pill-dark{border-color:var(--charcoal)}
@@ -185,21 +189,22 @@ p{max-width:40em}
 .facts div:first-child{padding-top:0}
 .facts dt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);padding-top:3px}
 .facts dd{font-size:16px}
-.campaign-intro{display:grid;gap:12px;margin-top:22px}
+#usul-program{margin-top:16px}
 .paths{display:grid;gap:12px;grid-template-columns:1fr;margin-top:16px}
 @media(min-width:760px){.paths{grid-template-columns:repeat(3,1fr)}}
 .path{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:18px;background:var(--charcoal);color:var(--offwhite);text-decoration:none;min-height:150px;transition:transform .15s ease}
 .path:hover{transform:translateY(-2px)}
 .path .mono{color:var(--ink-soft)}
 .path strong{font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
-.path .go{margin-top:auto;color:var(--orange);font-weight:600}
+.path .go{margin-top:auto;color:var(--orange-lt);font-weight:600}
 
 /* ====== 06 PROGRAMS ====== */
 .prog{width:100%;border-collapse:collapse;margin-top:12px}
 .prog th{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--ink-soft);text-align:left;padding:0 0 12px;border-bottom:1px solid rgba(245,245,245,.35)}
 .prog td{padding:18px 16px 18px 0;border-bottom:1px solid rgba(245,245,245,.18);vertical-align:top;color:#E7E6DF}
 .prog td:first-child{font-size:20px;font-weight:500;color:var(--offwhite);letter-spacing:-.01em;width:38%}
-.prog td .n{font-family:var(--mono);font-size:12px;color:var(--orange);margin-right:10px}
+.now-tag{display:inline-block;margin-left:8px;vertical-align:middle;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--cta);color:#fff;font-weight:400}
+.prog td .n{font-family:var(--mono);font-size:12px;color:var(--orange-lt);margin-right:10px}
 @media(max-width:640px){.prog,.prog tbody,.prog tr,.prog td{display:block;width:100%}.prog thead{display:none}.prog tr{padding:16px 0;border-bottom:1px solid rgba(245,245,245,.18)}.prog td{border:none;padding:4px 0}.prog td:first-child{width:100%}}
 .sub-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:clamp(48px,6vw,72px) 0 18px}
 .products{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
@@ -207,7 +212,7 @@ p{max-width:40em}
 .prod{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:18px;border:1px solid rgba(245,245,245,.2);min-height:220px}
 .prod p{font-size:15px}
 .prod .status{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px dashed rgba(245,245,245,.5);color:var(--ink-soft)}
-.prod .status.live{border:1px solid var(--orange);color:#fff;background:var(--orange)}
+.prod .status.live{border:1px solid var(--cta);color:#fff;background:var(--cta)}
 .prod .tlink{margin-top:auto;align-self:flex-start;font-size:15px;color:var(--offwhite)}
 .prod .soon{margin-top:auto;font-size:14px;color:var(--ink-soft)}
 .featured{display:grid;gap:0;grid-template-columns:1fr;border-radius:24px;overflow:hidden;margin-top:clamp(40px,5vw,56px);background:var(--beige);color:var(--charcoal)}
@@ -217,10 +222,13 @@ p{max-width:40em}
 .featured .muted{color:var(--grey)}
 .featured ul{list-style:none;display:grid;gap:0;border-top:1px solid rgba(48,50,54,.3)}
 .featured li{display:grid;grid-template-columns:24px 1fr;padding:12px 0;border-bottom:1px solid rgba(48,50,54,.3)}
-.featured .f-b{background:var(--orange);color:#fff;padding:clamp(28px,4vw,48px);display:grid;gap:16px;align-content:start}
+.featured .f-b{background:var(--cta);color:#fff;padding:clamp(28px,4vw,48px);display:grid;gap:16px;align-content:start}
 .featured .price{font-size:clamp(72px,10vw,120px);font-weight:500;letter-spacing:-.05em;line-height:.9}
 .featured .f-b p{color:#fff;font-size:19px;font-weight:500;line-height:1.35}
 .featured .f-b .mono{color:#fff}
+.featured .why{display:grid;gap:6px;padding-top:16px;border-top:1px solid rgba(255,255,255,.35)}
+.featured .why p{font-size:16px;font-weight:400}
+.featured li strong{font-weight:600}
 
 /* ====== 07 NETWORK ====== */
 .net-intro{display:grid;gap:22px;grid-template-columns:1fr}
@@ -266,7 +274,7 @@ fieldset{border:none;display:grid;gap:10px}
 .choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
 .choice span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(245,245,245,.4);font-size:15px}
 .light-card .choice span{border-color:rgba(48,50,54,.3)}
-.choice input:checked+span{background:var(--orange);border-color:var(--orange);color:#fff}
+.choice input:checked+span{background:var(--cta);border-color:var(--cta);color:#fff}
 .choice input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
 .check{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:15px}
 .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--orange)}
@@ -466,26 +474,46 @@ footer .tl{font-family:var(--accent);font-style:italic;font-size:26px;margin-top
     <h2 id="h-gerakan">Gerakan dimulai dari masalah yang <em>nyata.</em></h2>
     <div class="campaign">
       <div class="c-main">
-        <div class="meta"><span class="pill pill-dark">Status: aktif</span><span class="pill">Pendidikan</span></div>
-        <span class="mono">Featured campaign</span>
-        <h3>Salah Jurusan &amp; <em>KIP Kuliah</em></h3>
-        <p style="color:#fff;font-size:19px;font-weight:500;line-height:1.4">Banyak siswa menghadapi keputusan besar tentang kuliah tanpa informasi, pendampingan, dan akses yang setara.</p>
+        <div class="meta"><span class="pill pill-dark">Agenda pertama</span><span class="pill">Status: tahap hearing</span></div>
+        <span class="mono">Agenda berjalan</span>
+        <h3>Kawal <em>Program</em></h3>
+        <p style="color:#fff;font-size:19px;font-weight:500;line-height:1.4">Program publik yang bagus di atas kertas belum tentu sampai ke yang paling butuh. Kami memilih program untuk dikawal bersama warga, mulai dari usulanmu.</p>
       </div>
       <div class="c-side">
         <dl class="facts">
-          <div><dt>Tujuan</dt><dd>Memetakan masalah salah jurusan dan KIP Kuliah yang salah sasaran, lalu membangun solusi bersama.</dd></div>
-          <div><dt>Kegiatan</dt><dd>Survei pelajar dan mahasiswa, mentoring kakak kampus, forum terbuka, dan Rapor Gapless.</dd></div>
-          <div><dt>Hasil</dt><dd>Belum ada hasil yang dipublikasikan. Kampanye masih berjalan; hasilnya diumumkan di sini.</dd></div>
+          <div><dt>Tujuan</dt><dd>Mengawasi pelaksanaan program publik dan mendorong perbaikan, berbasis bukti.</dd></div>
+          <div><dt>Tahap</dt><dd>Hearing dan penjaringan usulan dari warga dan anak muda.</dd></div>
+          <div><dt>Hasil</dt><dd>Belum ada program yang ditetapkan. Program yang dikawal diumumkan di sini setelah dipilih.</dd></div>
         </dl>
       </div>
     </div>
-    <div class="campaign-intro">
-      <p>Gapless mengajak pelajar, mahasiswa, mentor, guru, dan masyarakat untuk memetakan masalahnya serta membangun solusi bersama.</p>
+
+    <div class="form-card light-card" id="usul-program">
+      <div class="f-head"><h3 style="font-size:clamp(28px,3.4vw,40px)">Program apa yang harus <em>kita kawal?</em></h3><span class="draft">Langsung ke tim Gapless</span></div>
+      <p class="muted" style="margin-top:-8px">Ceritakan program pemerintah yang menurutmu belum tepat sasaran atau belum berjalan semestinya. Usulan dipakai untuk memilih program yang dikawal.</p>
+      <form data-form="usul" action="https://formsubmit.co/gapless.indonesia@gmail.com" method="POST" novalidate><input type="hidden" name="_subject" value="[Website] Usulan Kawal Program"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="grid2">
+          <div class="field"><label for="u-program">Nama program</label><input type="text" id="u-program" name="program" placeholder="Contoh: KIP Kuliah, PIP, Makan Bergizi Gratis" required></div>
+          <div class="field"><label for="u-isu">Isu terkait</label>
+            <select id="u-isu" name="isu" required>
+              <option value="">Pilih isu</option>
+              <option>Ekonomi dan aset</option><option>Pekerjaan</option><option>Pendidikan</option><option>Kesehatan dan perlindungan sosial</option><option>Hunian dan layanan dasar</option><option>Mobilitas dan akses digital</option><option>Lingkungan dan iklim</option><option>Tata kelola dan akses kebijakan</option>
+            </select></div>
+          <div class="field"><label for="u-wilayah">Wilayah</label><input type="text" id="u-wilayah" name="wilayah" placeholder="Kota/kabupaten, provinsi" required></div>
+          <div class="field"><label for="u-bukti">Bukti atau tautan <span class="hint">(opsional)</span></label><input type="url" id="u-bukti" name="bukti" placeholder="Berita, dokumen, atau foto di Google Drive"></div>
+        </div>
+        <div class="field"><label for="u-masalah">Apa masalahnya?</label><textarea id="u-masalah" name="masalah" placeholder="Apa yang tidak berjalan, siapa yang terdampak, dan sejak kapan." required></textarea></div>
+        <div class="field"><label for="u-kontak">Kontak <span class="hint">(opsional, untuk klarifikasi; tidak dipublikasikan)</span></label><input type="text" id="u-kontak" name="kontak" placeholder="WhatsApp atau email"></div>
+        <label class="check"><input type="checkbox" id="u-setuju" name="setuju" required><span>Saya setuju usulan ini ditelaah Gapless sesuai <a href="#privasi">kebijakan privasi</a>. Identitas saya tidak dipublikasikan tanpa izin saya.</span></label>
+        <div class="form-foot"><button class="btn btn-primary" type="submit">Usulkan program</button></div>
+        <p class="form-msg" role="status"></p>
+      </form>
     </div>
+
     <div class="paths">
-      <a class="path" href="#cerita" data-isu="Pendidikan"><span class="mono">Jalur 01 · pelajar &amp; mahasiswa</span><strong>Ceritakan pengalamanmu soal jurusan &amp; KIP Kuliah</strong><span class="go">Kirim cerita →</span></a>
-      <a class="path" href="#gabung" data-role="mentor"><span class="mono">Jalur 02 · mahasiswa</span><strong>Jadi Mentor Kakak Kampus</strong><span class="go">Daftar jadi mentor →</span></a>
-      <a class="path" href="#rapor"><span class="mono">Jalur 03 · siswa kelas 12</span><strong>Kenali Navkar</strong><span class="go">Lihat isi Navkar →</span></a>
+      <a class="path" href="#usul-program"><span class="mono">Jalur 01 · siapa pun</span><strong>Usulkan program untuk dikawal</strong><span class="go">Isi usulan →</span></a>
+      <a class="path" href="#gabung" data-role="volunteer"><span class="mono">Jalur 02 · volunteer</span><strong>Ikut mengawal di kotamu</strong><span class="go">Jadi Volunteer Setara →</span></a>
+      <a class="path" href="#navkar"><span class="mono">Jalur 03 · produk kami</span><strong>Kenali Navkar</strong><span class="go">Lihat produknya →</span></a>
     </div>
   </div>
 </section>
@@ -500,7 +528,7 @@ footer .tl{font-family:var(--accent);font-style:italic;font-size:26px;margin-top
     <table class="prog">
       <thead><tr><th scope="col">Program</th><th scope="col">Fungsi</th></tr></thead>
       <tbody>
-        <tr><td><span class="n">01</span>Kawal Program</td><td>Mengawasi implementasi kebijakan dan mendorong perbaikan</td></tr>
+        <tr><td><span class="n">01</span>Kawal Program <span class="now-tag">Agenda pertama</span></td><td>Mengawasi implementasi kebijakan dan mendorong perbaikan</td></tr>
         <tr><td><span class="n">02</span>Ekspansi Gapless</td><td>Membangun serta mengaktifkan jaringan kota</td></tr>
         <tr><td><span class="n">03</span>Sekolah Gapless</td><td>Mengembangkan kapasitas dan kepemimpinan anak muda</td></tr>
         <tr><td><span class="n">04</span>Gapless Media &amp; Creative</td><td>Mengubah temuan menjadi cerita, edukasi, dan kampanye</td></tr>
@@ -510,31 +538,38 @@ footer .tl{font-family:var(--accent);font-style:italic;font-size:26px;margin-top
 
     <div class="sub-h" id="rapor"><span class="mono muted">Lima produk Gapless</span><span class="mono muted">Status apa adanya</span></div>
     <div class="products">
-      <article class="prod"><span class="status live">Aktif · Batch 1</span><h3>Navkar</h3><p>Pendampingan pendidikan dan arah masa depan.</p><a class="tlink" href="#navkar">Kenali Navkar <span aria-hidden="true">→</span></a></article>
+      <article class="prod"><span class="status live">Meluncur 30 November</span><h3>Navkar</h3><p>Pendampingan pendidikan dan arah masa depan.</p><a class="tlink" href="#navkar">Kenali Navkar <span aria-hidden="true">→</span></a></article>
       <article class="prod"><span class="status">Dalam penyusunan</span><h3>Rapor Gapless</h3><p>Publikasi temuan, data, dan evaluasi masalah publik.</p><span class="soon">Edisi pertama sedang disusun.</span></article>
-      <article class="prod"><span class="status">Segera</span><h3>Gapless Forum</h3><p>Ruang dialog publik, kolaborasi, dan pembahasan solusi.</p><a class="tlink" href="#gabung" data-role="kawan">Kabari aku <span aria-hidden="true">→</span></a></article>
+      <article class="prod"><span class="status">Dalam pengembangan</span><h3>Gapless Forum</h3><p>Ruang dialog publik, kolaborasi, dan pembahasan solusi.</p><span class="soon">Belum dijadwalkan.</span></article>
       <article class="prod"><span class="status">Dalam pengembangan</span><h3>Gapless Network Indonesia</h3><p>Ekosistem jaringan anggota, volunteer, dan chapter lintas kota.</p><a class="tlink" href="#gabung">Gabung jaringan <span aria-hidden="true">→</span></a></article>
       <article class="prod"><span class="status">Dalam pengembangan</span><h3>Gapless Collabs Product</h3><p>Produk dan kegiatan kolaboratif yang menghadirkan nilai sosial maupun ekonomi.</p><a class="tlink" href="#kolaborasi">Ajukan kolaborasi <span aria-hidden="true">→</span></a></article>
     </div>
 
     <div class="featured" id="navkar">
       <div class="f-a">
-        <span class="mono muted">Featured product</span>
+        <span class="mono muted">Bukti produk · pendidikan &amp; karier</span>
         <h3 style="font-size:clamp(34px,4.4vw,52px);letter-spacing:-.03em">Navkar</h3>
-        <p>Pendampingan memilih jurusan dan arah masa depan, bareng kakak kampus.</p>
+        <p>Produk pertama Gapless untuk ketimpangan pendidikan dan karier. Tidak semua siswa punya akses yang sama ke informasi jurusan, mentor, dan panduan beasiswa. Navkar dibuat untuk menutup celah itu.</p>
         <ul>
-          <li><span class="plus" aria-hidden="true">+</span>Tes minat</li>
-          <li><span class="plus" aria-hidden="true">+</span>Dua kelas jurusan live</li>
-          <li><span class="plus" aria-hidden="true">+</span>Mentoring kelompok kakak kampus</li>
-          <li><span class="plus" aria-hidden="true">+</span>Panduan jalur masuk dan beasiswa</li>
-          <li><span class="plus" aria-hidden="true">+</span>Grup diskusi selama tiga bulan</li>
+          <li><span class="plus" aria-hidden="true">+</span><span><strong>Tes minat.</strong> Supaya pilihan jurusan berangkat dari minat, bukan tebakan.</span></li>
+          <li><span class="plus" aria-hidden="true">+</span><span><strong>Dua kelas jurusan live.</strong> Gambaran kuliah dan karier yang belum tentu didapat siswa di daerah.</span></li>
+          <li><span class="plus" aria-hidden="true">+</span><span><strong>Mentoring kelompok kakak kampus.</strong> Jaringan yang tidak semua siswa punya dari keluarganya.</span></li>
+          <li><span class="plus" aria-hidden="true">+</span><span><strong>Panduan jalur masuk dan beasiswa.</strong> Termasuk KIP Kuliah, supaya bantuan sampai ke yang butuh.</span></li>
+          <li><span class="plus" aria-hidden="true">+</span><span><strong>Grup diskusi tiga bulan.</strong> Pendampingan berlanjut sampai musim pendaftaran kuliah.</span></li>
         </ul>
-        <div><a class="btn btn-dark" href="#gabung" data-role="navkar">Daftar minat Navkar</a></div>
       </div>
       <div class="f-b">
-        <span class="mono">Harga bundling</span>
-        <span class="price num">Rp99rb</span>
-        <p>Setiap sepuluh bundling terjual mendukung satu siswa dari wilayah 3T ikut program secara gratis.</p>
+        <span class="mono">Status</span>
+        <span class="price num">30.11</span>
+        <p>Meluncur 30 November 2026.</p>
+        <div class="why">
+          <span class="mono">Kenapa Navkar</span>
+          <p>Dari 20% keluarga berpengeluaran terendah, angka partisipasi kuliahnya 17,51%. Di 20% teratas, 52,66% (BPS, 2023).</p>
+        </div>
+        <div class="why">
+          <span class="mono">Model berbagi</span>
+          <p>Setiap sepuluh bundling terjual, satu siswa dari wilayah 3T ikut gratis.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -593,7 +628,6 @@ footer .tl{font-family:var(--accent);font-style:italic;font-size:26px;margin-top
             <label class="choice"><input type="radio" name="peran" value="volunteer" id="peran-volunteer"><span>Volunteer Setara</span></label>
             <label class="choice"><input type="radio" name="peran" value="mentor" id="peran-mentor"><span>Mentor Kakak Kampus</span></label>
             <label class="choice"><input type="radio" name="peran" value="chapter" id="peran-chapter"><span>Bangun Chapter</span></label>
-            <label class="choice"><input type="radio" name="peran" value="navkar" id="peran-navkar"><span>Minat Navkar (siswa)</span></label>
           </div>
         </fieldset>
         <div class="grid2">
@@ -794,14 +828,15 @@ footer .tl{font-family:var(--accent);font-style:italic;font-size:26px;margin-top
       if(bad){msg.textContent='Masih ada yang belum diisi. Lengkapi kolom yang ditandai, lalu kirim lagi.';msg.classList.add('on');bad.focus();return;}
       var data={};new FormData(f).forEach(function(v,k){data[k]=v;});
       var label=btn.textContent;btn.disabled=true;btn.textContent='Mengirim…';
-      fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      var ctl=('AbortController' in window)?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort();},45000);
+      fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
         .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
         .then(function(res){
           if(res.ok&&String(res.j.success)!=='false'){msg.textContent='Terkirim. Terima kasih! Tim Gapless akan menghubungimu lewat kontak yang kamu isi.';msg.classList.add('on','ok');f.reset();}
           else{throw new Error('gagal');}
         })
         .catch(function(){msg.innerHTML='Formulir gagal terkirim. Coba lagi sebentar lagi, atau kirim langsung ke <a href="mailto:'+'gapless.indonesia@gmail.com">gapless.indonesia@gmail.com</a>.';msg.classList.add('on');})
-        .finally(function(){btn.disabled=false;btn.textContent=label;});
+        .finally(function(){clearTimeout(tm);btn.disabled=false;btn.textContent=label;});
     });
   });
 })();
